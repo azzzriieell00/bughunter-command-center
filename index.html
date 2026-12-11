@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BugHunter Command Center</title>
+<meta name="claude:search" content="A dark-themed cybersecurity research dashboard for authorized bug bounty, VDP, OSINT and CTF work. A sidebar navigates 18 modules: a vulnerability arsenal of 45 classes, 122 Google dork templates with a live query builder, a Kali command library, OSINT sources, a Bugcrowd workflow, an interactive CVSS severity calculator, a report generator, and client-side tools like a JWT decoder, Base64 and URL encoders, HTTP header and request analyzers, and a regex tester. Resembles a security operations console or pentest reference wiki.">
+<meta name="description" content="Vulnerability Research & Disclosure Intelligence Platform — for authorized bug bounty, VDP, and OSINT research.">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+</head>
+<body>
+<div class="app">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar__brand">
+      <div class="brand__mark"><img src="assets/logo.png" alt="BugHunter Command Center logo"></div>
+      <div>
+        <div class="brand__title">BugHunter</div>
+        <div class="brand__sub">Command Center</div>
+      </div>
+    </div>
+    <div class="sidebar__operator" title="Operator codename">
+      <span class="op-glyph">⌖</span>
+      <span class="op-label">OPERATOR</span>
+      <span class="op-name">0xAnino666</span>
+    </div>
+    <div class="sidebar__search">
+      <button class="sidebar__searchbtn" id="search-btn">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <span>Search everything…</span><kbd>Ctrl K</kbd>
+      </button>
+    </div>
+    <nav class="sidebar__nav" id="nav"></nav>
+  </aside>
+  <div class="scrim" id="mscrim"></div>
+
+  <!-- Main -->
+  <main class="main">
+    <div class="topbar">
+      <button class="navtoggle" id="navtoggle" aria-label="Menu">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <div class="topbar__crumbs" id="crumbs"></div>
+      <div class="topbar__spacer"></div>
+      <div class="topbar__status"><span class="dot"></span><span>Authorized research only</span></div>
+    </div>
+    <div class="content" id="app-content"></div>
+  </main>
+</div>
+
+<!-- Search modal -->
+<div class="modal-scrim" id="search-scrim"></div>
+<div class="searchmodal" id="searchmodal">
+  <div class="searchmodal__in">
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="opacity:.6"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+    <input id="search-input" placeholder="Search modules, vulnerabilities, commands, dorks, tools…" autocomplete="off">
+  </div>
+  <div class="searchmodal__results" id="search-results"></div>
+  <div class="searchmodal__foot"><span><kbd>↵</kbd> open</span><span><kbd>Esc</kbd> close</span><span><kbd>Ctrl</kbd>+<kbd>K</kbd> search</span></div>
+</div>
+
+<div class="toast-wrap" id="toast-wrap"></div>
+
+<!-- Content data (load before app) -->
+<script src="assets/content-dorks.js"></script>
+<script src="assets/content-recon.js"></script>
+<script src="assets/content-vulns-a.js"></script>
+<script src="assets/content-vulns-b.js"></script>
+<script src="assets/content-workflow.js"></script>
+<script src="assets/content-bugbounty.js"></script>
+<!-- App engine -->
+<script src="assets/app.js"></script>
+</body>
+</html>
